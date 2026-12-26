@@ -3,15 +3,13 @@
 **Deep-sky Milky Way stacking (RAW DNG & JPEG), Wind-Safe Foreground Freeze, Rolling Stack timelapses, Star Trails, Moon Stack, and Meteor Studio — 100% offline on Android.**
 
 [![Download Latest APK](https://img.shields.io/badge/Download-APK%20v2.1-10E5A5?style=for-the-badge&logo=android&logoColor=white)](https://github.com/akhilkprakashan/Stardust-Stacker/releases/latest/download/StardustStacker-v2.1.apk)
-[![Website](https://img.shields.io/badge/Official%20Page-GitHub%20Pages-00F2FE?style=for-the-badge)](https://akhilkprakashan.github.io/Stardust-Stacker/)
 [![Report a Bug](https://img.shields.io/badge/Support-Report%20Bug-FFD166?style=for-the-badge)](https://github.com/akhilkprakashan/Stardust-Stacker/issues/new/choose)
 
 ---
 
 ## Download & Install (Android)
 
-1. Tap the download link on the [**Official Download Page**](https://akhilkprakashan.github.io/Stardust-Stacker/) or grab it directly from [**Latest Release (`v2.1`)**](https://github.com/akhilkprakashan/Stardust-Stacker/releases/latest):
-   - Direct APK: [**`StardustStacker-v2.1.apk`**](https://github.com/akhilkprakashan/Stardust-Stacker/releases/latest/download/StardustStacker-v2.1.apk)
+1. Tap the download link on [**Latest Release (`v2.1`)**](https://github.com/akhilkprakashan/Stardust-Stacker/releases/latest) (direct APK: [**`StardustStacker-v2.1.apk`**](https://github.com/akhilkprakashan/Stardust-Stacker/releases/latest/download/StardustStacker-v2.1.apk)).
 2. Open the downloaded `.apk` from your browser downloads or Files app.
 3. If Android asks for **"Install unknown apps"** permission for Chrome/Files, allow it once to install.
 4. *(First-time sideloads outside Google Play may show a quick Google Play Protect scan notice before installing.)*
