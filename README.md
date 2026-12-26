@@ -2,8 +2,11 @@
 
 **Deep-sky Milky Way stacking (RAW DNG & JPEG), Wind-Safe Foreground Freeze, Rolling Stack timelapses, Star Trails, Moon Stack, and Meteor Studio — 100% offline on Android.**
 
+[![Official Website](https://img.shields.io/badge/Website-Stardust%20Stacker-00F2FE?style=for-the-badge)](https://akhilkprakashan.github.io/Stardust-Stacker/)
 [![Download Latest APK](https://img.shields.io/badge/Download-APK%20v2.1-10E5A5?style=for-the-badge&logo=android&logoColor=white)](https://github.com/akhilkprakashan/Stardust-Stacker/releases/latest/download/StardustStacker-v2.1.apk)
 [![Report a Bug](https://img.shields.io/badge/Support-Report%20Bug-FFD166?style=for-the-badge)](https://github.com/akhilkprakashan/Stardust-Stacker/issues/new/choose)
+
+> **Official Download Website:** [akhilkprakashan.github.io/Stardust-Stacker](https://akhilkprakashan.github.io/Stardust-Stacker/) &bull; **Creator:** Akhil K Prakashan ([Instagram `@akhil_k_prakashan`](https://www.instagram.com/akhil_k_prakashan/) &bull; `thestardustexplorer@gmail.com`)
 
 ---
 
@@ -44,7 +47,7 @@
 
 ## Report a Problem or Request a Feature
 
-Ran into a crash, alignment issue, or visual artifact? **[Open a Bug Report](https://github.com/akhilkprakashan/Stardust-Stacker/issues/new/choose)** and include:
+Ran into a crash, alignment issue, or visual artifact? **[Open a Bug Report](https://github.com/akhilkprakashan/Stardust-Stacker/issues/new/choose)** or email [`thestardustexplorer@gmail.com`](mailto:thestardustexplorer@gmail.com) and include:
 - Your **phone model & Android version**
 - Which mode you used (**Sky Stack / Rolling Stack / Star Trails / Moon Stack**) and **RAW DNG vs JPEG**
 - A **screenshot** of the issue *(for Sky Stack edge or vignette checks, enabling `Debug: Save Mask & Vignette Plots` in Advanced Settings and attaching those images helps fastest)*

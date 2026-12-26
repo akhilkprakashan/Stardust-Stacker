@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://akhilkprakashan.github.io/Stardust-Stacker/sitemap.xml

@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stardust Stacker — Offline Android Astrophotography &amp; Night Sky App</title>
+  <meta name="description" content="Download Stardust Stacker v2.1 APK for Android — 100% offline Milky Way stacking (16-bit RAW DNG &amp; JPEG), Rolling Stack timelapses, Star Trails, Moon Stack, and Meteor Studio." />
+  <meta name="keywords" content="Stardust Stacker, Android astrophotography app, Milky Way stacker Android, Star Trails APK, Sequator alternative Android, DNG sky stacker, Moon stacker, rolling stack timelapse" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://akhilkprakashan.github.io/Stardust-Stacker/" />
+  <link rel="icon" type="image/png" href="./assets/icon.png" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Stardust Stacker — Offline Android Astrophotography Suite" />
+  <meta property="og:description" content="Stack Milky Way RAW DNGs, create Rolling Stack night-sky timelapses, capture Star Trails, and sharpen Moon craters 100% offline on Android." />
+  <meta property="og:url" content="https://akhilkprakashan.github.io/Stardust-Stacker/" />
+  <meta property="og:image" content="https://akhilkprakashan.github.io/Stardust-Stacker/assets/icon.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Stardust Stacker v2.1 APK (Android)" />
+  <meta name="twitter:description" content="Free, offline Android Milky Way, Star Trails, Rolling Timelapse &amp; Moon stacker." />
+
+  <!-- Google Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Stardust Stacker",
+    "operatingSystem": "Android 8.0+ (arm64-v8a)",
+    "applicationCategory": "PhotographyApplication",
+    "softwareVersion": "2.1",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "image": "https://akhilkprakashan.github.io/Stardust-Stacker/assets/icon.png",
+    "downloadUrl": "https://github.com/akhilkprakashan/Stardust-Stacker/releases/latest/download/StardustStacker-v2.1.apk",
+    "url": "https://akhilkprakashan.github.io/Stardust-Stacker/",
+    "author": {
+      "@type": "Person",
+      "name": "Akhil K Prakashan",
+      "sameAs": "https://www.instagram.com/akhil_k_prakashan/",
+      "email": "thestardustexplorer@gmail.com"
+    },
+    "description": "Offline computational astrophotography app for Android featuring Sky Stack (16-bit linear Bayer DNG support), Rolling Stack timelapses, Star Trails, Moon Stack, and Meteor Radiant Studio."
+  }
+  </script>
+
+  <style>
+    :root {
+      --void: #050811;
+      --surface: rgba(14, 21, 38, 0.72);
+      --surface-strong: rgba(17, 26, 46, 0.92);
+      --border: rgba(148, 210, 255, 0.14);
+      --border-glow: rgba(0, 242, 254, 0.35);
+      --text: #f3f7ff;
+      --muted: #98abc8;
+      --dim: #667896;
+      --cyan: #00f2fe;
+      --emerald: #10e5a5;
+      --amber: #ffd166;
+      --violet: #a78bfa;
+      --radius: 22px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+      background-color: var(--void);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Animated Starfield Canvas */
+    #starfield {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+    .nebula-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 65% 45% at 15% 10%, rgba(0, 242, 254, 0.10), transparent 70%),
+        radial-gradient(ellipse 55% 45% at 85% 20%, rgba(16, 229, 165, 0.08), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 50% 90%, rgba(167, 139, 250, 0.07), transparent 70%);
+    }
+
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(5, 8, 17, 0.92);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.9rem;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      color: #031217 !important;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+      padding: 28px 0 46px;
+    }
+    .badge-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: rgba(16, 229, 165, 0.12);
+      border: 1px solid rgba(16, 229, 165, 0.35);
+      color: var(--emerald);
+    }
+    .pill-muted {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    h1 {
+      font-size: clamp(2.2rem, 4.6vw, 3.55rem);
+      line-height: 1.08;
+      font-weight: 850;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+    .grad-text {
+      background: linear-gradient(125deg, #ffffff 10%, var(--cyan) 55%, var(--emerald) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-desc {
+      font-size: 1.06rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 26px;
+    }
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      color: #041318;
+      box-shadow: 0 10px 30px rgba(0, 242, 254, 0.22);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 14px 36px rgba(16, 229, 165, 0.34);
+    }
+    .btn-glass {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .btn-glass:hover { border-color: var(--border-glow); }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Stylized App Phone Preview Card */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+    .phone-frame {
+      width: 100%;
+      max-width: 340px;
+      background: linear-gradient(165deg, rgba(20, 30, 56, 0.95), rgba(7, 11, 22, 0.98));
+      border: 1.5px solid rgba(148, 210, 255, 0.24);
+      border-radius: 34px;
+      padding: 18px;
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.65),
+        0 0 60px rgba(0, 242, 254, 0.08);
+      position: relative;
+    }
+    .phone-notch {
+      width: 90px;
+      height: 18px;
+      background: #04070e;
+      border-radius: 999px;
+      margin: 0 auto 14px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .phone-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .phone-title {
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+    }
+    .phone-sub {
+      font-size: 0.72rem;
+      color: var(--emerald);
+    }
+    .app-card {
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .app-card:hover, .app-card.active {
+      border-color: rgba(0, 242, 254, 0.45);
+      background: rgba(0, 242, 254, 0.08);
+      transform: translateX(2px);
+    }
+    .app-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+    .app-card-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+    }
+    .tag-cyan { background: rgba(0, 242, 254, 0.16); color: var(--cyan); }
+    .tag-em { background: rgba(16, 229, 165, 0.16); color: var(--emerald); }
+    .tag-amb { background: rgba(255, 209, 102, 0.16); color: var(--amber); }
+    .tag-vio { background: rgba(167, 139, 250, 0.18); color: var(--violet); }
+    .app-card p {
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .offline-chip {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--emerald);
+      background: rgba(16, 229, 165, 0.08);
+      border: 1px dashed rgba(16, 229, 165, 0.3);
+      border-radius: 10px;
+      padding: 7px 10px;
+    }
+
+    /* Section Headings */
+    .sec-head {
+      margin: 44px 0 22px;
+    }
+    .sec-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .sec-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-top: 4px;
+    }
+
+    /* Interactive Mode Explorer */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .tab-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.28); }
+    .tab-btn.active {
+      background: rgba(0, 242, 254, 0.14);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .explorer-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      backdrop-filter: blur(14px);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .exp-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .exp-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+    .exp-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+    .exp-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .dot-check {
+      color: var(--emerald);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .exp-visual {
+      background: rgba(6, 10, 22, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+    }
+    .exp-visual svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+      margin: 0 auto 10px;
+    }
+    .exp-caption {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Feature Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      backdrop-filter: blur(12px);
+    }
+    .card-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      font-size: 1.15rem;
+      background: rgba(0, 242, 254, 0.12);
+      border: 1px solid rgba(0, 242, 254, 0.28);
+    }
+    .card h3 {
+      font-size: 1.04rem;
+      font-weight: 750;
+      margin-bottom: 6px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Download & Verification Box */
+    .download-box {
+      background: linear-gradient(145deg, rgba(16, 229, 165, 0.10), rgba(0, 242, 254, 0.08));
+      border: 1px solid rgba(16, 229, 165, 0.35);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .steps-ol {
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.93rem;
+      display: grid;
+      gap: 8px;
+      margin: 12px 0 18px;
+    }
+    .steps-ol strong { color: var(--text); }
+    .checksum-box {
+      background: rgba(5, 8, 17, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 0.84rem;
+    }
+    .checksum-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .checksum-row:last-of-type { border-bottom: none; }
+    .checksum-k { color: var(--muted); }
+    .checksum-v { font-weight: 700; color: var(--text); text-align: right; }
+    .sha-wrap {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--amber);
+      word-break: break-all;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(0, 242, 254, 0.14);
+      border: 1px solid rgba(0, 242, 254, 0.35);
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+
+    /* FAQ */
+    .faq { display: grid; gap: 10px; }
+    details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+    }
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.95rem;
+    }
+    summary::after { content: "+"; color: var(--cyan); font-size: 1.15rem; }
+    details[open] summary::after { content: "−"; }
+    details p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 10px;
+    }
+
+    footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 28px 20px 44px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: var(--dim);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--muted); text-decoration: none; }
+    footer a:hover { color: var(--cyan); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    @media (max-width: 860px) {
+      .hero, .explorer-panel, .download-box { grid-template-columns: 1fr; }
+      .nav-links .hide-sm { display: none; }
+    }
+  </style>
+<style id="visual-polish">
+:root{--shadow-soft:0 18px 55px rgba(0,0,0,.28);--shadow-deep:0 30px 90px rgba(0,0,0,.48)}
+body{background-image:radial-gradient(circle at 50% -15%,rgba(0,242,254,.08),transparent 36%),linear-gradient(180deg,rgba(255,255,255,.012),transparent 30%)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.32;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,#000,transparent 72%)}
+header{background:rgba(5,8,17,.90);box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.brand{transition:transform .25s ease,filter .25s ease}.brand:hover{transform:translateY(-1px);filter:drop-shadow(0 0 15px rgba(0,242,254,.22))}.brand img{box-shadow:0 0 0 4px rgba(0,242,254,.045),0 8px 22px rgba(0,0,0,.25)}
+.nav-links a:not(.nav-cta){position:relative}.nav-links a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:linear-gradient(90deg,var(--cyan),var(--emerald));transform:scaleX(0);transform-origin:left;transition:transform .25s ease}.nav-links a:not(.nav-cta):hover::after{transform:scaleX(1)}
+.nav-cta,.btn-primary{position:relative;overflow:hidden}.nav-cta::before,.btn-primary::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 25%,rgba(255,255,255,.42) 50%,transparent 75%);transform:translateX(-130%);transition:transform .6s ease}.nav-cta:hover::before,.btn-primary:hover::before{transform:translateX(130%)}
+.card,.explorer-panel,.download-box,.creator-hero-card,details{box-shadow:var(--shadow-soft);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,background .28s ease}.card:hover,details:hover{transform:translateY(-5px);border-color:rgba(0,242,254,.28);box-shadow:0 22px 54px rgba(0,0,0,.34),0 0 28px rgba(0,242,254,.055)}.card-icon{transition:transform .3s ease,box-shadow .3s ease}.card:hover .card-icon{transform:rotate(-5deg) scale(1.08);box-shadow:0 0 22px rgba(0,242,254,.18)}
+.explorer-panel{background:linear-gradient(135deg,rgba(18,30,54,.82),rgba(10,16,31,.68))}.exp-visual{box-shadow:inset 0 0 35px rgba(0,242,254,.045)}.exp-visual svg{filter:drop-shadow(0 0 22px rgba(0,242,254,.11));transition:transform .4s ease}.explorer-panel:hover .exp-visual svg{transform:scale(1.025)}.download-box{box-shadow:0 25px 70px rgba(0,0,0,.28),0 0 50px rgba(16,229,165,.055)}
+.hero{min-height:620px;padding-top:38px;padding-bottom:36px}.pill-ig{background:linear-gradient(135deg,rgba(244,114,182,.16),rgba(167,139,250,.16));border:1px solid rgba(244,114,182,.42);color:#fbcfe8;text-decoration:none;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.pill-ig:hover{transform:translateY(-1px);border-color:rgba(244,114,182,.8);box-shadow:0 8px 22px rgba(244,114,182,.16)}
+.creator-hero-card{margin-top:20px;max-width:560px;background:linear-gradient(135deg,rgba(18,30,54,.86),rgba(12,18,36,.74));border:1px solid rgba(148,210,255,.18);border-radius:16px;padding:14px 16px}.creator-hero-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-bottom:10px}.creator-hero-label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan)}.creator-hero-name{font-size:.86rem;font-weight:700;color:var(--text)}.creator-hero-actions{display:flex;flex-wrap:wrap;gap:10px}.hero-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;min-height:40px;border-radius:12px;text-decoration:none;font-size:.85rem;font-weight:700;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}.hero-chip:hover{transform:translateY(-2px)}.hero-chip-ig{background:linear-gradient(135deg,rgba(244,114,182,.18),rgba(167,139,250,.18));color:var(--text);border:1px solid rgba(244,114,182,.42)}.hero-chip-ig:hover{border-color:rgba(244,114,182,.78);box-shadow:0 10px 26px rgba(244,114,182,.16)}.hero-chip-mail{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--border)}.hero-chip-mail:hover{border-color:var(--border-glow)}
+.copy-btn{transition:transform .2s ease,background .2s ease}.copy-btn:hover{transform:translateY(-1px);background:rgba(0,242,254,.24)}.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.reveal.is-visible{opacity:1;transform:none}code{color:var(--cyan);background:rgba(0,242,254,.08);padding:2px 6px;border-radius:6px}:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+@keyframes rise-in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}@keyframes float-phone{0%,100%{transform:translateY(0) rotate(.35deg)}50%{transform:translateY(-10px) rotate(-.35deg)}}
+.tabs-bar{scrollbar-color:rgba(0,242,254,.35) rgba(255,255,255,.04)}.tabs-bar::-webkit-scrollbar{height:5px}.tabs-bar::-webkit-scrollbar-track{background:rgba(255,255,255,.04);border-radius:999px}.tabs-bar::-webkit-scrollbar-thumb{background:rgba(0,242,254,.35);border-radius:999px}
+@media(max-width:860px){.hero{min-height:auto;padding-top:34px}.phone-wrap{max-width:430px;margin:10px auto 0}}@media(max-width:560px){main{padding-left:16px;padding-right:16px}.nav-inner{padding-left:16px;padding-right:16px}.brand{min-height:44px}.brand span{font-size:.94rem}.nav-cta{padding:10px 13px;font-size:.78rem;min-height:44px;display:inline-flex;align-items:center}.hero{padding-bottom:28px}.cta-group .btn{width:100%}.hero-meta{gap:9px;font-size:.78rem}.creator-hero-card{padding:14px}.hero-chip{width:100%;min-height:44px;justify-content:center;font-size:.82rem;overflow-wrap:anywhere}.explorer-panel,.download-box{padding:20px}.tabs-bar{overflow-x:auto;flex-wrap:nowrap;padding-bottom:8px;scrollbar-width:thin}.tab-btn{flex:0 0 auto;min-height:44px;padding:10px 16px;display:inline-flex;align-items:center}.checksum-row{align-items:flex-start}.checksum-v{max-width:58%}.copy-btn{min-height:44px;min-width:64px;padding:10px 14px;display:inline-flex;align-items:center;justify-content:center}details{padding:6px 16px}summary{min-height:44px;padding:6px 0;gap:12px}details p{margin-top:4px;padding-bottom:8px}.footer-links{gap:6px 16px}.footer-links a{min-height:44px;display:inline-flex;align-items:center;padding:4px 2px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.001ms!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+  <canvas id="starfield"></canvas>
+  <div class="nebula-glow"></div>
+
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <img src="./assets/icon.png" alt="Stardust Stacker Icon" />
+        <span>Stardust Stacker</span>
+      </a>
+      <nav class="nav-links">
+        <a class="hide-sm" href="#modes">Modes</a>
+        <a class="hide-sm" href="#tech">Engine</a>
+        <a class="hide-sm" href="#install">Install</a>
+        <a class="hide-sm" href="https://github.com/akhilkprakashan/Stardust-Stacker/issues/new/choose">Report Bug</a>
+        <a class="hide-sm" href="https://www.instagram.com/akhil_k_prakashan/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="nav-cta" id="nav-dl" href="https://github.com/akhilkprakashan/Stardust-Stacker/releases/latest/download/StardustStacker-v2.1.apk">Download APK</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="badge-row">
+          <span class="pill" id="release-pill">v2.1 Latest Release</span>
+          <span class="pill pill-muted">100% Offline &bull; Zero Ads</span>
+          <a class="pill pill-ig" href="https://www.instagram.com/akhil_k_prakashan/" target="_blank" rel="noopener noreferrer">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>By @akhil_k_prakashan</span>
+          </a>
+        </div>
+        <h1>Deep-Sky &amp; Milky Way Stacking, <span class="grad-text">Right on Your Phone.</span></h1>
+        <p class="hero-desc">
+          Align 16-bit RAW DNGs and JPEGs, keep wind-swept trees &amp; palm silhouettes sharp, generate flicker-free Rolling Stack Milky Way timelapses, blend Star Trails, and sharpen Moon craters — completely offline on Android.
+        </p>
+        <div class="cta-group">
+          <a class="btn btn-primary" id="hero-dl" href="https://github.com/akhilkprakashan/Stardust-Stacker/releases/latest/download/StardustStacker-v2.1.apk">
+            <span>Download APK</span>
+            <span id="hero-dl-meta">(v2.1 &bull; 26 MB)</span>
+          </a>
+          <a class="btn btn-glass" href="https://github.com/akhilkprakashan/Stardust-Stacker/releases/latest">
+            Release Notes
+          </a>
+        </div>
+        <div class="hero-meta">
+          <span style="color:var(--emerald);font-weight:700;" title="Live APK downloads across GitHub releases">&#11015;&#65039; <span id="hero-dl-count">16</span> Downloads</span>
+          <span>&#9733; Android 8.0+ (arm64-v8a)</span>
+          <span>&#128274; Zero Internet</span>
+          <span>&#9889; 16-bit TIFF, PNG &amp; MP4</span>
+        </div>
+
+        <div class="creator-hero-card">
+          <div class="creator-hero-top">
+            <span class="creator-hero-label">Creator &amp; Queries</span>
+            <span class="creator-hero-name">Akhil K Prakashan &bull; Stardust Explorer</span>
+          </div>
+          <div class="creator-hero-actions">
+            <a class="hero-chip hero-chip-ig" href="https://www.instagram.com/akhil_k_prakashan/" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>@akhil_k_prakashan</span>
+            </a>
+            <a class="hero-chip hero-chip-mail" href="mailto:thestardustexplorer@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-10 6L2 7"></path>
+              </svg>
+              <span>thestardustexplorer@gmail.com</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive App Engine Preview Card -->
+      <div class="phone-wrap">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-head">
+            <div>
+              <div class="phone-title">Stardust Stacker</div>
+              <div class="phone-sub">4 Dedicated Astro Engines</div>
+            </div>
+            <img src="./assets/icon.png" alt="App Icon" style="width:28px;height:28px;border-radius:7px;" />
+          </div>
+
+          <div class="app-card active" data-tab="skystack">
+            <div class="app-card-top">
+              <span class="app-card-name">Sky Stack</span>
+              <span class="tag tag-em">MILKY WAY</span>
+            </div>
+            <p>16-bit linear DNG stacking, 8-DOF homography &amp; Guided-Filter foreground freeze.</p>
+          </div>
+
+          <div class="app-card" data-tab="rolling">
+            <div class="app-card-top">
+              <span class="app-card-name">Rolling Stack</span>
+              <span class="tag tag-cyan">USP TIMELAPSE</span>
+            </div>
+            <p>Temporal-window stacking per frame with locked curves for zero flicker MP4 timelapses.</p>
+          </div>
+
+          <div class="app-card" data-tab="startrails">
+            <div class="app-card-top">
+              <span class="app-card-name">Star Trails</span>
+              <span class="tag tag-amb">UNLIMITED</span>
+            </div>
+            <p>Lighten, Comet, Vortex Warp &amp; Reverse Comet blending + hardware 4K MP4 video.</p>
+          </div>
+
+          <div class="app-card" data-tab="moon">
+            <div class="app-card-top">
+              <span class="app-card-name">Moon &amp; Meteor Studio</span>
+              <span class="tag tag-vio">PLANETARY</span>
+            </div>
+            <p>Subpixel lunar phase alignment with wavelets + star-locked fireball brush masking.</p>
+          </div>
+
+          <div class="offline-chip">&#10003; All photos processed locally on-device</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mode Explorer -->
+    <section id="modes">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Built-in Studios</div>
+        <h2 class="sec-title">Explore Each Mode</h2>
+        <p class="sec-sub">Tap a tab or phone card above to inspect what each stacking engine does.</p>
+      </div>
+
+      <div class="tabs-bar">
+        <button class="tab-btn active" data-tab="skystack">Sky Stack (Milky Way)</button>
+        <button class="tab-btn" data-tab="rolling">Rolling Stack (Timelapse)</button>
+        <button class="tab-btn" data-tab="startrails">Star Trails</button>
+        <button class="tab-btn" data-tab="moon">Moon Stack</button>
+        <button class="tab-btn" data-tab="meteor">Meteor Radiant Studio</button>
+      </div>
+
+      <div class="explorer-panel" id="explorer-panel">
+        <!-- Populated cleanly via JS (with default initial markup inside) -->
+        <div>
+          <h3 class="exp-title" id="exp-title">Sky Stack — Deep-Sky Milky Way Engine</h3>
+          <p class="exp-desc" id="exp-desc">
+            A Sequator/Siril-inspired mobile stacker engineered for untracked phone tripods. Reads 16-bit linear Bayer DNGs without gamma compression, aligns drifted frames, suppresses airplane streaks, and keeps foreground silhouettes crisp.
+          </p>
+          <ul class="exp-list" id="exp-list">
+            <li><span class="dot-check">&#10003;</span><span>True 16-bit linear Bayer DNG decoding + Dark &amp; Flat calibration support</span></li>
+            <li><span class="dot-check">&#10003;</span><span>8-DOF wide-angle homography registration + adaptive sigma-clip rejection</span></li>
+            <li><span class="dot-check">&#10003;</span><span>Guided-Filter wind-safe sky/foreground separation (keeps fine leaf gaps clean)</span></li>
+            <li><span class="dot-check">&#10003;</span><span>Radial vignette correction, gradient subtraction, SCNR, auto-stretch &amp; live Fine-Tune</span></li>
+            <li><span class="dot-check">&#10003;</span><span>Exports JPEG, 48-bit uncompressed TIFF, 16-bit PNG &amp; Android 14+ Ultra HDR</span></li>
+          </ul>
+        </div>
+        <div class="exp-visual" id="exp-visual">
+          <svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect x="6" y="6" width="208" height="138" rx="16" fill="#081024" stroke="rgba(0,242,254,0.35)" />
+            <path d="M18 118 Q65 92 108 112 T202 104 L202 134 L18 134 Z" fill="#03060d" />
+            <circle cx="52" cy="42" r="2.2" fill="#ffffff" />
+            <circle cx="88" cy="28" r="1.6" fill="#00f2fe" />
+            <circle cx="122" cy="54" r="2.5" fill="#ffd166" />
+            <circle cx="164" cy="36" r="1.8" fill="#10e5a5" />
+            <circle cx="145" cy="74" r="1.4" fill="#ffffff" />
+            <circle cx="72" cy="76" r="1.5" fill="#ffffff" />
+            <path d="M40 85 C75 45, 135 28, 185 62" stroke="url(#mw)" stroke-width="14" stroke-linecap="round" opacity="0.28" />
+            <defs>
+              <linearGradient id="mw" x1="40" y1="85" x2="185" y2="62">
+                <stop offset="0%" stop-color="#00f2fe" />
+                <stop offset="50%" stop-color="#ffd166" />
+                <stop offset="100%" stop-color="#a78bfa" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="exp-caption" id="exp-caption">8-DOF Star Alignment &bull; Guided Foreground Matte</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Highlights -->
+    <section id="tech">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Built for Night Photographers</div>
+        <h2 class="sec-title">Zero Cloud. Real Computational Pipelines.</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-icon">&#128247;</div>
+          <h3>16-bit Linear DNG Pipeline</h3>
+          <p>Decodes raw Bayer DNG sensor data directly in floating-point linear space before applying tone curves, preserving subtle Milky Way dust lanes and star colors.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">&#127796;</div>
+          <h3>Wind-Safe Palm &amp; Tree Masks</h3>
+          <p>Full-resolution Guided-Filter matting with YCbCr chroma smoothing keeps narrow sky gaps between palm fronds sharp without rainbow edge noise.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">&#127916;</div>
+          <h3>Hardware 4K MP4 Encoding</h3>
+          <p>Uses EGL &amp; hardware MediaCodec to render growing Star Trails and Rolling Stack timelapses smoothly on-device at 24, 30, or 60 fps.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">&#128267;</div>
+          <h3>Thermal &amp; Background Service</h3>
+          <p>Runs inside an Android foreground service with screen-off safety, live progress notification, Pause/Resume controls, and thermal protection.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">&#127756;</div>
+          <h3>Before / After &amp; Fine-Tune</h3>
+          <p>Swipe live between your single RAW shot and the final stack, tweak Contrast, Black Point, &amp; SCNR without re-stacking, or export 48-bit TIFFs.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">&#128274;</div>
+          <h3>100% Offline &amp; Private</h3>
+          <p>No account sign-in, no ads, no analytics, and no internet permission requested. Every frame stays strictly on your phone.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Download & Install -->
+    <section id="install">
+      <div class="sec-head">
+        <div class="sec-eyebrow">Direct APK Download</div>
+        <h2 class="sec-title">Get Stardust Stacker for Android</h2>
+      </div>
+
+      <div class="download-box">
+        <div>
+          <h3 style="font-size:1.25rem;margin-bottom:6px;">Install in 3 Quick Steps</h3>
+          <ol class="steps-ol">
+            <li>Tap <strong>Download Signed APK</strong> to pull the official release directly from GitHub Releases.</li>
+            <li>Open the downloaded <code>StardustStacker-v2.1.apk</code> from your browser Downloads or Files app.</li>
+            <li>Grant <strong>Install unknown apps</strong> once when Android asks <em>(a quick Play Protect scan prompt may appear on first sideload)</em>.</li>
+          </ol>
+          <div class="cta-group" style="margin-bottom:0;">
+            <a class="btn btn-primary" id="card-dl" href="https://github.com/akhilkprakashan/Stardust-Stacker/releases/latest/download/StardustStacker-v2.1.apk">
+              Download Signed APK (<span id="card-dl-ver">v2.1</span>)
+            </a>
+            <a class="btn btn-glass" href="https://github.com/akhilkprakashan/Stardust-Stacker/issues/new/choose">
+              Report an Issue
+            </a>
+          </div>
+        </div>
+
+        <div class="checksum-box">
+          <div class="checksum-row">
+            <span class="checksum-k">Release Version</span>
+            <span class="checksum-v" id="meta-ver">v2.1</span>
+          </div>
+          <div class="checksum-row">
+            <span class="checksum-k">APK Size</span>
+            <span class="checksum-v" id="meta-size">26.0 MB (27,252,587 B)</span>
+          </div>
+          <div class="checksum-row">
+            <span class="checksum-k">Total Downloads</span>
+            <span class="checksum-v" id="meta-downloads" style="color:var(--emerald);">16 downloads</span>
+          </div>
+          <div class="checksum-row">
+            <span class="checksum-k">Compatibility</span>
+            <span class="checksum-v">Android 8.0+ (arm64-v8a)</span>
+          </div>
+          <div class="checksum-row">
+            <span class="checksum-k">Source Access</span>
+            <span class="checksum-v" style="color:var(--emerald);">Closed-Source Private Repo</span>
+          </div>
+          <div class="sha-wrap">
+            <span id="sha-text">SHA-256: 71D6BF3C7C4CA644C9CC4CB0E1D662EF8C31F7671C715D42EA6576A81B6F706C</span>
+            <button class="copy-btn" id="copy-sha" type="button">Copy</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="sec-head">
+        <div class="sec-eyebrow">FAQ</div>
+        <h2 class="sec-title">Common Questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Why does Android ask for "Install unknown apps" or Play Protect scan?</summary>
+          <p>Because this APK is distributed directly from GitHub Releases rather than the Google Play Store, Android asks permission once for your browser or Files app to install it, and Play Protect may run a quick one-time verification scan.</p>
+        </details>
+        <details>
+          <summary>Does Stardust Stacker collect or upload my astrophotography shots?</summary>
+          <p>No. The app does not even declare an internet permission. All DNG demosaicing, star alignment, stacking, and MP4 encoding run 100% locally on your device.</p>
+        </details>
+        <details>
+          <summary>Should I shoot RAW (.dng) or JPEG?</summary>
+          <p>Uncompressed 16-bit RAW (.dng) gives the cleanest Milky Way contrast, dust-lane depth, and flat-less vignette recovery, while JPEGs also stack quickly when storage or speed matters.</p>
+        </details>
+        <details>
+          <summary>How do I report a bug or request support for my phone?</summary>
+          <p>Use the <a href="https://github.com/akhilkprakashan/Stardust-Stacker/issues/new/choose" style="color:var(--cyan);">Bug Report form</a> or email <a href="mailto:thestardustexplorer@gmail.com" style="color:var(--cyan);">thestardustexplorer@gmail.com</a> and attach your phone model, Android version, photo format, and a screenshot of the problem.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Stardust Stacker (Aurora Forge) &bull; Built by <a href="https://www.instagram.com/akhil_k_prakashan/" target="_blank" rel="noopener noreferrer" style="color:var(--text);font-weight:600;">Akhil K Prakashan</a></span>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/akhil_k_prakashan/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="mailto:thestardustexplorer@gmail.com">Email</a>
+      <a href="https://github.com/akhilkprakashan/Stardust-Stacker/releases">Releases</a>
+      <a href="https://github.com/akhilkprakashan/Stardust-Stacker/issues/new/choose">Report Bug</a>
+      <a href="https://github.com/akhilkprakashan/Stardust-Stacker">GitHub Repo</a>
+    </div>
+  </footer>
+
+  <script>
+    // Subtle animated night sky starfield
+    (function () {
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+      let stars = [];
+      let w = 0, h = 0;
+      const colors = ['#ffffff', '#dbeafe', '#a5f3fc', '#fde68a'];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(180, Math.floor((w * h) / 9000));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.45 + 0.35,
+          a: Math.random() * 0.65 + 0.25,
+          tw: Math.random() * 0.015 + 0.004,
+          ph: Math.random() * Math.PI * 2,
+          c: colors[Math.floor(Math.random() * colors.length)]
+        }));
+      }
+
+      let t = 0;
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        t += 1;
+        for (const s of stars) {
+          const alpha = s.a * (0.65 + 0.35 * Math.sin(s.ph + t * s.tw));
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = s.c;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    })();
+
+    // Mode Explorer Data
+    const MODES = {
+      skystack: {
+        title: 'Sky Stack — Deep-Sky Milky Way Engine',
+        desc: 'A mobile astrophotography stacker built for untracked tripods. Reads 16-bit linear Bayer DNGs without gamma loss, aligns stars across drifted frames, rejects satellites, and freezes foreground silhouettes.',
+        bullets: [
+          'True 16-bit linear Bayer DNG decoding + Dark & Flat calibration support',
+          '8-DOF wide-angle homography alignment + adaptive sigma-clip rejection',
+          'Guided-Filter wind-safe sky/foreground separation (keeps fine leaf gaps crisp)',
+          'Radial vignette division, skyglow gradient removal, SCNR & live Fine-Tune sliders',
+          'Exports JPEG, 48-bit uncompressed TIFF, 16-bit PNG & Android 14+ Ultra HDR'
+        ],
+        caption: '8-DOF Star Alignment \u2022 Guided Foreground Matte',
+        svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="208" height="138" rx="16" fill="#081024" stroke="rgba(0,242,254,0.35)" />
+          <path d="M18 118 Q65 92 108 112 T202 104 L202 134 L18 134 Z" fill="#03060d" />
+          <circle cx="52" cy="42" r="2.2" fill="#fff" /><circle cx="88" cy="28" r="1.6" fill="#00f2fe" />
+          <circle cx="122" cy="54" r="2.5" fill="#ffd166" /><circle cx="164" cy="36" r="1.8" fill="#10e5a5" />
+          <path d="M40 85 C75 45, 135 28, 185 62" stroke="#00f2fe" stroke-width="14" stroke-linecap="round" opacity="0.22" />
+        </svg>`
+      },
+      rolling: {
+        title: 'Rolling Stack — Flicker-Free Night Sky Timelapses',
+        desc: 'Instead of exporting just one photo from 60 frames, Rolling Stack builds a stacked clean-sky image around every frame using a sliding temporal window — turning noisy RAW sequences into silky-smooth timelapses.',
+        bullets: [
+          'Chained celestial star alignment tracks drift smoothly over multi-hour sessions',
+          'Gaussian distance weighting keeps stars pinpoint around each frame timestamp',
+          'Anchor-locked white balance, vignette & stretch curves eliminate brightness flicker',
+          'Freezes stationary trees & horizons cleanly across every output frame',
+          'Saves full-resolution stacked photo sequences + optional 4K / 1080p MP4 timelapse'
+        ],
+        caption: 'Sliding K-Frame Window \u2022 Anchor-Locked Curves',
+        svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="208" height="138" rx="16" fill="#081024" stroke="rgba(16,229,165,0.38)" />
+          <rect x="26" y="42" width="60" height="66" rx="10" fill="rgba(0,242,254,0.08)" stroke="rgba(0,242,254,0.35)" />
+          <rect x="78" y="34" width="64" height="82" rx="10" fill="rgba(16,229,165,0.14)" stroke="#10e5a5" stroke-width="1.6" />
+          <rect x="134" y="42" width="60" height="66" rx="10" fill="rgba(0,242,254,0.08)" stroke="rgba(0,242,254,0.35)" />
+          <circle cx="110" cy="64" r="3" fill="#ffd166" />
+          <path d="M56 124 H164" stroke="#10e5a5" stroke-width="2" stroke-dasharray="4 4" />
+        </svg>`
+      },
+      startrails: {
+        title: 'Star Trails — Unlimited Frame Synthesis',
+        desc: 'Stream hundreds of exposures in constant low memory and watch celestial arcs grow cleanly into crisp stills or hardware-accelerated MP4 timelapse videos.',
+        bullets: [
+          '4 Blend Modes: Lighten (Max), Comet Tails, Vortex Warp & Reverse Comet',
+          'Tripod nudge & wind drift foreground auto-stabilization',
+          'Cloud Eraser, Timelapse Deflicker, Satellite Suppressor & Gap Filler',
+          'Interactive Polaris rotation center finder + optional EXIF watermark stamp',
+          'Direct EGL / MediaCodec H.264 MP4 timelapse rendering (16:9, 9:16, 1:1)'
+        ],
+        caption: 'Circular Arcs \u2022 Hardware EGL MP4 Encoder',
+        svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="208" height="138" rx="16" fill="#081024" stroke="rgba(255,209,102,0.38)" />
+          <circle cx="110" cy="95" r="22" stroke="#10e5a5" stroke-width="2" stroke-dasharray="32 18" />
+          <circle cx="110" cy="95" r="38" stroke="#00f2fe" stroke-width="2" stroke-dasharray="60 22" />
+          <circle cx="110" cy="95" r="56" stroke="#ffd166" stroke-width="2" stroke-dasharray="90 30" />
+          <circle cx="110" cy="95" r="74" stroke="rgba(255,255,255,0.45)" stroke-width="1.6" stroke-dasharray="110 45" />
+          <circle cx="110" cy="95" r="2.5" fill="#ffffff" />
+        </svg>`
+      },
+      moon: {
+        title: 'Moon Stack — High-Detail Lunar Studio',
+        desc: 'Turns shaky burst sequences or long-lens lunar shots into sharp crater textures through FFT subpixel alignment, best-frame quality grading, and multi-scale wavelets.',
+        bullets: [
+          'Automatic lunar disc detection & subpixel phase-correlation alignment',
+          'Atmospheric seeing sharpness grading selects only the crispest moments',
+          'Sigma-clip stacking cuts high-ISO sensor noise around lunar maria',
+          'Multi-scale luminance wavelet sharpening brings out craters without ringing',
+          '16-bit lossless export ready for post-processing'
+        ],
+        caption: 'FFT Phase Correlation \u2022 Lunar Wavelets',
+        svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="208" height="138" rx="16" fill="#081024" stroke="rgba(167,139,250,0.4)" />
+          <circle cx="110" cy="75" r="40" fill="rgba(255,255,255,0.08)" stroke="#e2e8f0" stroke-width="1.8" />
+          <circle cx="96" cy="64" r="7" stroke="rgba(255,255,255,0.35)" />
+          <circle cx="124" cy="84" r="10" stroke="rgba(255,255,255,0.28)" />
+          <circle cx="102" cy="92" r="4" stroke="rgba(255,255,255,0.35)" />
+          <circle cx="122" cy="58" r="3" stroke="rgba(255,255,255,0.35)" />
+        </svg>`
+      },
+      meteor: {
+        title: 'Meteor Radiant Studio — Precision Fireball Compositing',
+        desc: 'Shooting stars flash in one frame and normally vanish during sky stacking. Paint cleanly over any meteor shot and composite it star-aligned onto your master stack.',
+        bullets: [
+          'Interactive zoomable rubylith masking brush + luminance auto-mask edge lock',
+          'Uniform celestial star alignment locks meteors accurately onto the radiant',
+          'Longitudinal sky-corridor background modeling blends across skyglow gradients',
+          '5x5 luminance-weighted chroma de-zippering removes RAW Bayer rainbow artifacts',
+          'Adjust Fireball Pop & Mineral Color Vibrance live'
+        ],
+        caption: 'Star-Locked Radiant \u2022 De-Zippered Ridge Blend',
+        svg: `<svg viewBox="0 0 220 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="208" height="138" rx="16" fill="#081024" stroke="rgba(0,242,254,0.35)" />
+          <line x1="50" y1="36" x2="165" y2="108" stroke="#10e5a5" stroke-width="14" stroke-linecap="round" opacity="0.18" />
+          <line x1="50" y1="36" x2="165" y2="108" stroke="#ffd166" stroke-width="3" stroke-linecap="round" />
+          <circle cx="165" cy="108" r="4.5" fill="#ffffff" />
+          <circle cx="155" cy="40" r="1.8" fill="#fff" />
+          <circle cx="66" cy="96" r="1.6" fill="#00f2fe" />
+        </svg>`
+      }
+    };
+
+    function selectMode(key) {
+      const m = MODES[key];
+      if (!m) return;
+      document.querySelectorAll('.tab-btn, .app-card').forEach(el => {
+        el.classList.toggle('active', el.dataset.tab === key);
+      });
+      document.getElementById('exp-title').textContent = m.title;
+      document.getElementById('exp-desc').textContent = m.desc;
+      document.getElementById('exp-list').innerHTML = m.bullets
+        .map(b => `<li><span class="dot-check">&#10003;</span><span>${b}</span></li>`)
+        .join('');
+      document.getElementById('exp-visual').innerHTML = `${m.svg}<div class="exp-caption">${m.caption}</div>`;
+    }
+
+    document.querySelectorAll('.tab-btn, .app-card').forEach(btn => {
+      btn.addEventListener('click', () => selectMode(btn.dataset.tab));
+    });
+
+    // Copy SHA-256 button
+    document.getElementById('copy-sha').addEventListener('click', async function () {
+      const sha = document.getElementById('sha-text').textContent.replace('SHA-256: ', '').trim();
+      try {
+        await navigator.clipboard.writeText(sha);
+        this.textContent = 'Copied!';
+        setTimeout(() => { this.textContent = 'Copy'; }, 1800);
+      } catch (_) {}
+    });
+
+    // Auto-sync latest version, size, download URL & live total download count from GitHub Releases API
+    (function () {
+      const CACHE_KEY = 'stardust_release_cache_v1';
+      const applyReleaseData = (d) => {
+        if (!d || !d.ver) return;
+        document.getElementById('release-pill').textContent = `${d.ver} Latest Release`;
+        document.getElementById('hero-dl-meta').textContent = `(${d.ver} \u2022 ${d.mb} MB)`;
+        document.getElementById('card-dl-ver').textContent = d.ver;
+        document.getElementById('meta-ver').textContent = d.ver;
+        document.getElementById('meta-size').textContent = `${d.mb} MB (${Number(d.size).toLocaleString()} B)`;
+        if (typeof d.totalDl === 'number' && !Number.isNaN(d.totalDl)) {
+          const heroEl = document.getElementById('hero-dl-count');
+          const metaEl = document.getElementById('meta-downloads');
+          if (heroEl) heroEl.textContent = d.totalDl.toLocaleString();
+          if (metaEl) metaEl.textContent = `${d.totalDl.toLocaleString()} download${d.totalDl === 1 ? '' : 's'}`;
+        }
+        if (d.dlUrl) {
+          ['nav-dl', 'hero-dl', 'card-dl'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.href = d.dlUrl;
+          });
+        }
+      };
+
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (raw) applyReleaseData(JSON.parse(raw));
+      } catch (_) {}
+
+      fetch('https://api.github.com/repos/akhilkprakashan/Stardust-Stacker/releases?per_page=100')
+        .then(r => r.ok ? r.json() : null)
+        .then(releases => {
+          if (!Array.isArray(releases) || releases.length === 0) return;
+          const published = releases.filter(r => !r.draft);
+          if (published.length === 0) return;
+          const rel = published.find(r => !r.prerelease) || published[0];
+          const apk = Array.isArray(rel.assets) ? rel.assets.find(a => a.name && a.name.endsWith('.apk')) : null;
+          const totalDl = published.reduce((sum, r) => {
+            if (!Array.isArray(r.assets)) return sum;
+            return sum + r.assets.filter(a => a.name && a.name.endsWith('.apk')).reduce((s, a) => s + (Number(a.download_count) || 0), 0);
+          }, 0);
+          const data = {
+            ts: Date.now(),
+            ver: rel.tag_name || 'v2.1',
+            mb: apk ? (apk.size / (1024 * 1024)).toFixed(1) : '26.0',
+            size: apk ? apk.size : 27252587,
+            dlUrl: apk ? apk.browser_download_url : null,
+            totalDl
+          };
+          applyReleaseData(data);
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify(data)); } catch (_) {}
+        })
+        .catch(() => {});
+    })();
+  </script>
+<script id="visual-polish-script">(function(){const items=document.querySelectorAll('.sec-head,.explorer-panel,.card,.download-box,.faq details,footer');items.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=`${Math.min(i%4,3)*70}ms`});if('IntersectionObserver'in window){const observer=new IntersectionObserver((entries,obs)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');obs.unobserve(entry.target)}})},{threshold:.04,rootMargin:'0px 0px -10px'});items.forEach(el=>observer.observe(el))}else items.forEach(el=>el.classList.add('is-visible'))})();</script>
+</body>
+</html>
