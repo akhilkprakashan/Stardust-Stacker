@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Download Latest APK (v2.1)
+    url: https://github.com/akhilkprakashan/Stardust-Stacker/releases/latest
+    about: Get the newest signed Android APK release and installation instructions.
+  - name: Official Website & Feature Guide
+    url: https://akhilkprakashan.github.io/Stardust-Stacker/
+    about: View features, device requirements, and installation steps.

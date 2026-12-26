@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stardust Stacker — Offline Android Astrophotography, Milky Way &amp; Star Trails APK</title>
+  <meta name="description" content="Download Stardust Stacker v2.1 APK for Android — 100% offline deep-sky Milky Way stacking (RAW DNG &amp; JPEG), Rolling Stack timelapses, Star Trails, Moon Stack, and Meteor Studio." />
+  <meta name="keywords" content="Stardust Stacker, Android astrophotography app, Milky Way stacker Android, Star Trails APK, Sequator alternative Android, DNG sky stacker, Moon stacker, rolling stack timelapse" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://akhilkprakashan.github.io/Stardust-Stacker/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Stardust Stacker — Offline Android Astrophotography Suite" />
+  <meta property="og:description" content="Stack Milky Way RAW DNGs, create Rolling Stack night-sky timelapses, capture Star Trails, and sharpen lunar craters 100% offline on Android." />
+  <meta property="og:url" content="https://akhilkprakashan.github.io/Stardust-Stacker/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Stardust Stacker v2.1 APK (Android)" />
+  <meta name="twitter:description" content="Free, offline Android Milky Way, Star Trails, Rolling Timelapse &amp; Moon stacker." />
+
+  <!-- Google Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Stardust Stacker",
+    "operatingSystem": "Android 8.0+ (arm64-v8a)",
+    "applicationCategory": "PhotographyApplication",
+    "softwareVersion": "2.1",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "downloadUrl": "https://github.com/akhilkprakashan/Stardust-Stacker/releases/latest/download/StardustStacker-v2.1.apk",
+    "url": "https://akhilkprakashan.github.io/Stardust-Stacker/",
+    "description": "Offline computational astrophotography app for Android featuring Sky Stack (16-bit linear Bayer DNG support), Rolling Stack timelapses, Star Trails, Moon Stack, and Meteor Radiant Studio."
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: rgba(18, 26, 44, 0.85);
+      --border: rgba(120, 220, 255, 0.16);
+      --text: #eef4ff;
+      --muted: #9fb0cc;
+      --cyan: #00f2fe;
+      --emerald: #10e5a5;
+      --amber: #ffd166;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #10203e 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .hero {
+      text-align: center;
+      padding: 36px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      backdrop-filter: blur(12px);
+      margin-bottom: 28px;
+    }
+    .pill {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: rgba(16, 229, 165, 0.12);
+      border: 1px solid rgba(16, 229, 165, 0.35);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #ffffff, var(--cyan), var(--emerald));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 12px;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 650px;
+      margin: 0 auto 26px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 24px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald), var(--cyan));
+      color: #051118;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .meta {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .card h2 {
+      font-size: 1.08rem;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    .card ul, .card ol {
+      padding-left: 18px;
+    }
+    .card li + li { margin-top: 6px; }
+    code {
+      background: rgba(255, 255, 255, 0.07);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.84em;
+      color: var(--amber);
+      word-break: break-all;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill">v2.1 • 100% Offline • Zero Ads</div>
+      <h1>Stardust Stacker</h1>
+      <p class="sub">
+        Mobile computational astrophotography for Android — align and stack Milky Way RAW DNGs, freeze crisp palm &amp; mountain horizons, create flicker-free Rolling Stack timelapses, blend Star Trails, and sharpen Moon craters directly on your phone.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/akhilkprakashan/Stardust-Stacker/releases/latest/download/StardustStacker-v2.1.apk">
+          Download APK (v2.1 • 26 MB)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/akhilkprakashan/Stardust-Stacker/releases/latest">
+          Release Notes &amp; Checksum
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/akhilkprakashan/Stardust-Stacker/issues/new/choose">
+          Report a Bug
+        </a>
+      </div>
+      <div class="meta">
+        Android 8.0+ (arm64-v8a) &bull; SHA-256: <code>71D6BF3C7C4CA644C9CC4CB0E1D662EF8C31F7671C715D42EA6576A81B6F706C</code>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Sky Stack (Milky Way)</h2>
+        <p>True 16-bit linear Bayer DNG &amp; JPEG stacking with 8-DOF homography alignment, sigma-clipping, flat-less radial vignette &amp; light-pollution gradient removal, MTF + Asinh auto-stretch, and 48-bit TIFF / 16-bit PNG / Ultra HDR exports.</p>
+      </article>
+      <article class="card">
+        <h2>Wind-Safe Foreground Freeze</h2>
+        <p>Full-resolution Guided-Filter matting isolates thin sky gaps between palm fronds and dark tree silhouettes while rejecting wind-swayed leaves cleanly.</p>
+      </article>
+      <article class="card">
+        <h2>Rolling Stack Timelapses</h2>
+        <p>Every frame stacks its surrounding temporal window with anchor-locked white balance and stretch curves for smooth, flicker-free Milky Way sequences and MP4 videos.</p>
+      </article>
+      <article class="card">
+        <h2>Star Trails &amp; Moon Stack</h2>
+        <p>Lighten, Comet, Vortex Warp &amp; Reverse Comet star trail synthesis with tripod nudge stabilization, plus subpixel lunar phase-correlation stacking with multi-scale wavelets.</p>
+      </article>
+      <article class="card">
+        <h2>Meteor Radiant Studio</h2>
+        <p>Brush-mask fireballs or shooting stars in single shots and composite them star-aligned onto your clean stacked sky with Bayer de-zippering.</p>
+      </article>
+      <article class="card">
+        <h2>How to Install on Android</h2>
+        <ol>
+          <li>Tap <strong>Download APK (v2.1)</strong> above.</li>
+          <li>Open the downloaded <code>StardustStacker-v2.1.apk</code> in your browser or Files app.</li>
+          <li>Allow <strong>Install unknown apps</strong> once if Android prompts.</li>
+        </ol>
+      </article>
+    </section>
+
+    <section class="card" style="margin-bottom: 24px;">
+      <h2>Privacy First &amp; On-Device Processing</h2>
+      <p>Stardust Stacker requests zero internet access: all DNG decoding, star alignment, stacking, and MP4 encoding happen locally on your device. No photos, telemetry, analytics, or crash logs leave your phone.</p>
+    </section>
+
+    <footer>
+      <p>
+        Official Release Portal &bull;
+        <a href="https://github.com/akhilkprakashan/Stardust-Stacker">GitHub Page</a> &bull;
+        <a href="https://github.com/akhilkprakashan/Stardust-Stacker/releases">All Releases</a> &bull;
+        <a href="https://github.com/akhilkprakashan/Stardust-Stacker/issues/new/choose">Feedback &amp; Issues</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>

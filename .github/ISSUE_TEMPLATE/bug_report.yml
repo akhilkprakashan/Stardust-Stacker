@@ -1,0 +1,65 @@
+name: Bug Report
+description: Report a crash, stacking artifact, alignment issue, or UI bug in Stardust Stacker
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue with **Stardust Stacker**! Please fill in what happened below so we can reproduce and fix it quickly.
+  - type: input
+    id: version
+    attributes:
+      label: App Version
+      description: Which APK release are you running? (shown under About)
+      placeholder: e.g. v2.1
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone Model & Android Version
+      placeholder: e.g. Vivo V2503 / Pixel 8 Pro / Samsung S24, Android 15
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode Used
+      options:
+        - Sky Stack (Milky Way)
+        - Rolling Stack (Timelapse Sequence)
+        - Star Trails
+        - Moon Stack
+        - Meteor Radiant Studio
+        - Gallery Picker / Export / Other
+    validations:
+      required: true
+  - type: dropdown
+    id: format
+    attributes:
+      label: Input Photo Format
+      options:
+        - RAW (.dng)
+        - JPEG (.jpg / .jpeg)
+        - Mixed RAW + JPEG
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: frame_count
+    attributes:
+      label: Approximate Frame Count
+      placeholder: e.g. 25 photos
+  - type: textarea
+    id: description
+    attributes:
+      label: What Happened?
+      description: Describe the error, crash, or visual artifact (please include any exact error text shown on screen).
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots / Stacked Result / Debug Masks (Optional)
+      description: Drag & drop a screenshot or output photo here. For Sky Stack edge/vignette issues, turning on "Debug - Save Mask & Vignette Plots" in Advanced Settings and attaching those PNGs helps a lot!
